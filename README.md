@@ -16,7 +16,7 @@ This bundle combines the Hyprland plugin [hyprcursorblur](https://github.com/gra
 
 ## Requirements
 
-- Hyprland **0.57.2** (x86_64) — the bundled plugin is built against that exact Hyprland ABI and refuses to load on other versions.
+- Hyprland **0.57.2** (x86_64) - the bundled plugin is built against that exact Hyprland ABI and refuses to load on other versions.
 - Hyprland **Lua config** at `~/.config/hypr/hyprland.lua` (or the Caelestia `~/.config/caelestia/hypr-user.lua`).
 - GTK3 runtime libraries for the settings app.
 
@@ -24,22 +24,24 @@ Hyprland updates change plugin internals. When you update Hyprland, rebuild the 
 
 ## Install
 
-Download the latest `cursorblur-v0.1.0-linux-x86_64.tar.gz` from Releases, then:
+Download the latest `cursorblur-v0.1.1-linux-x86_64.tar.gz` from Releases, then:
 
 ```sh
-tar xzf cursorblur-v0.1.0-linux-x86_64.tar.gz
-cd cursorblur-v0.1.0-linux-x86_64
+tar xzf cursorblur-v0.1.1-linux-x86_64.tar.gz
+cd cursorblur-v0.1.1-linux-x86_64
 ./install.sh
 ```
 
 The installer puts:
 
-- `~/.local/lib/hyprcursorblur/cursorblur.so` — Hyprland plugin
-- `~/.local/bin/cursorblur` — settings app
-- `~/.local/share/applications/com.sapiens.cursorblur.desktop` — app launcher entry
-- `~/.local/share/icons/hicolor/128x128/apps/cursorblur.png` — icon
+- `~/.local/lib/hyprcursorblur/cursorblur.so` - Hyprland plugin
+- `~/.local/bin/cursorblur` - settings app
+- `~/.local/share/applications/com.sapiens.cursorblur.desktop` - app launcher entry
+- `~/.local/share/icons/hicolor/128x128/apps/cursorblur.png` - icon
 
 It appends a `-- cursorblur-settings:start/end` block to `~/.config/hypr/hyprland.lua` (or Caelestia's `hypr-user.lua`) that loads the plugin and holds the settings. Then reload Hyprland or log out and back in.
+
+**Updating from v0.1.0:** re-run `./install.sh` from the new bundle. It removes the guarded `hl.plugin.load` wrapper that could crash Hyprland 0.57.2 on reload, while keeping your saved values.
 
 Launch **Cursor Blur** from your app launcher, or run:
 
@@ -87,8 +89,8 @@ make all
 
 ## Credits
 
-- Windows original: sidlikesgrapess — [CursorMotionBlur](https://github.com/sidlikesgrapess/CursorMotionBlur)
-- Hyprland plugin: gravesxe — [hyprcursorblur](https://github.com/gravesxe/hyprcursorblur)
+- Windows original: sidlikesgrapess - [CursorMotionBlur](https://github.com/sidlikesgrapess/CursorMotionBlur)
+- Hyprland plugin: gravesxe - [hyprcursorblur](https://github.com/gravesxe/hyprcursorblur)
 - Settings app and packaging: rainmuststay
 
 ## License

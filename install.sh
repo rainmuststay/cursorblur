@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 
-APP_VERSION="0.1.0"
+APP_VERSION="0.1.1"
 DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 HOME=${HOME:?}
 XDG_DATA=${XDG_DATA_HOME:-$HOME/.local/share}
@@ -49,9 +49,7 @@ elif [ -f "$CAELESTIA" ]; then
 fi
 
 BLOCK='-- cursorblur-settings:start
-if not (hl.plugin and hl.plugin.cursorblur) then
-    hl.plugin.load((os.getenv("HOME") or "") .. "/.local/lib/hyprcursorblur/cursorblur.so")
-end
+hl.plugin.load((os.getenv("HOME") or "") .. "/.local/lib/hyprcursorblur/cursorblur.so")
 hl.window_rule({ match = { class = "^(cursorblur|com[.]sapiens[.]cursorblur)$" }, float = true, center = true })
 hl.config({
     plugin = {
@@ -68,7 +66,17 @@ hl.config({
 
 if [ -n "$CONFIG" ]; then
     if grep -q -- '-- cursorblur-settings:start' "$CONFIG"; then
-        echo "Keeping existing cursorblur settings in $CONFIG"
+        tmp="$CONFIG.cursorblur.tmp"
+        awk '
+            $0 == "-- cursorblur-settings:start" { inblock = 1 }
+            inblock && $0 == "if not (hl.plugin and hl.plugin.cursorblur) then" { skip_end = 1; next }
+            skip_end && $0 == "end" { skip_end = 0; next }
+            skip_end { sub(/^[ \t]+/, ""); print; next }
+            { print }
+            $0 == "-- cursorblur-settings:end" { inblock = 0 }
+        ' "$CONFIG" > "$tmp"
+        mv "$tmp" "$CONFIG"
+        echo "Updated existing cursorblur settings in $CONFIG"
     else
         printf '\n%s\n' "$BLOCK" >> "$CONFIG"
         echo "Added cursorblur settings to $CONFIG"

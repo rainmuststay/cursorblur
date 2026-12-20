@@ -45,9 +45,7 @@ impl Settings {
         let s = self.clamped();
         format!(
             "-- cursorblur-settings:start
-if not (hl.plugin and hl.plugin.cursorblur) then
-    hl.plugin.load((os.getenv(\"HOME\") or \"\") .. \"/.local/lib/hyprcursorblur/cursorblur.so\")
-end
+hl.plugin.load((os.getenv(\"HOME\") or \"\") .. \"/.local/lib/hyprcursorblur/cursorblur.so\")
 hl.window_rule({{ match = {{ class = \"^(cursorblur|com[.]sapiens[.]cursorblur)$\" }}, float = true, center = true }})
 hl.config({{
     plugin = {{
@@ -410,7 +408,7 @@ fn build_window(app: &gtk::Application) {
         if loaded {
             "Changes apply live and are saved to your Hyprland config"
         } else {
-            "Plugin not loaded — changes are saved for next login"
+            "Plugin not loaded - changes are saved for next login"
         },
         "hint",
     );
@@ -575,7 +573,8 @@ mod tests {
         assert!(block.contains("enabled = false,"));
         assert!(block.contains("opacity = 70,"));
         assert!(block.contains("trail_ms = 60,"));
-        assert!(block.contains("hl.plugin.load"));
+        assert!(block.contains("hl.plugin.load((os.getenv(\"HOME\") or \"\") .. \"/.local/lib/hyprcursorblur/cursorblur.so\")"));
+        assert!(!block.contains("if not (hl.plugin and hl.plugin.cursorblur)"));
         assert_eq!(parse_saved(&block), Some(s));
 
         let existing = format!("-- user header\n{block}\nhl.bind(\"X\", nil)\n");
