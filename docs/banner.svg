@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="260" viewBox="0 0 1200 260" role="img" aria-label="Cursor Blur">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#282828"/><stop offset="1" stop-color="#31302f"/></linearGradient>
+    <clipPath id="clip"><rect width="1200" height="260" rx="14"/></clipPath>
+  </defs>
+  <g clip-path="url(#clip)">
+    <rect width="1200" height="260" fill="url(#bg)"/>
+    <rect x="40" y="34" width="12" height="12" rx="3" fill="#d3869b" opacity="0.75"/>
+    <rect x="58" y="34" width="12" height="12" rx="3" fill="#d3869b" opacity="0.35"/>
+    <rect x="76" y="34" width="12" height="12" rx="3" fill="#7caea3" opacity="0.55"/>
+    <g font-family="Inter, Segoe UI, DejaVu Sans, sans-serif">
+    <text x="70" y="91" font-size="19" font-weight="700" fill="#7caea3">HYPRLAND PLUGIN</text>
+    <text x="68" y="157" font-size="64" font-weight="700" fill="#f1e9da">Cursor <tspan fill="#d3869b">Blur</tspan></text>
+    <text x="70" y="205" font-size="19" font-weight="700" fill="#d4be98">Give your cursor a trail that fades as you move.</text>
+    <g transform="translate(735 30)"><rect x="0" y="0" width="400" height="200" rx="18" fill="#31302f"/><rect width="400" height="200" rx="18" fill="none" stroke="#3c3836" stroke-width="3"/>
+    <path transform="translate(50 128)" d="M0 0L9 60 22 45 34 68 47 61 34 39 56 39Z" fill="#d3869b" opacity="0.1"/>
+<path transform="translate(78 118)" d="M0 0L9 60 22 45 34 68 47 61 34 39 56 39Z" fill="#d3869b" opacity="0.2"/>
+<path transform="translate(106 108)" d="M0 0L9 60 22 45 34 68 47 61 34 39 56 39Z" fill="#d3869b" opacity="0.3"/>
+<path transform="translate(134 98)" d="M0 0L9 60 22 45 34 68 47 61 34 39 56 39Z" fill="#d3869b" opacity="0.4"/>
+<path transform="translate(162 88)" d="M0 0L9 60 22 45 34 68 47 61 34 39 56 39Z" fill="#d3869b" opacity="0.5"/>
+<path transform="translate(190 78)" d="M0 0L9 60 22 45 34 68 47 61 34 39 56 39Z" fill="#d3869b" opacity="0.6"/>
+<path transform="translate(218 68)" d="M0 0L9 60 22 45 34 68 47 61 34 39 56 39Z" fill="#d3869b" opacity="0.7"/>
+<path transform="translate(246 58)" d="M0 0L9 60 22 45 34 68 47 61 34 39 56 39Z" fill="#d3869b" opacity="0.8"/>
+<path transform="translate(274 48)" d="M0 0L9 60 22 45 34 68 47 61 34 39 56 39Z" fill="#d3869b" opacity="0.9"/>
+<path transform="translate(302 38)" d="M0 0L9 60 22 45 34 68 47 61 34 39 56 39Z" fill="#f1e9da" opacity="1"/><text x="236" y="174" font-size="19" font-weight="700" fill="#7caea3">25 ms</text>
+    </g></g>
+    <rect x="1" y="1" width="1198" height="258" rx="13" fill="none" stroke="#3c3836" stroke-width="2"/>
+  </g>
+</svg>
